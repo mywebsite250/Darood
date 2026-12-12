@@ -8,7 +8,158 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <style>
+:root {
+  --bg: #f7f5ef;
+  --surface: #ffffff;
+  --text: #1d2b25;
+  --muted: #62706a;
+  --accent: #0f6b4f;
+  --accent-soft: #e2f1ea;
+  --gold: #b88a2e;
+  --border: #e3dfd3;
+  --danger: #b3382c;
+  --shadow: 0 6px 24px rgba(20, 40, 30, .08);
+}
+:root[data-theme="dark"] {
+  --bg: #0f1613;
+  --surface: #17211c;
+  --text: #e8efe9;
+  --muted: #9aaba2;
+  --accent: #3fbf8f;
+  --accent-soft: #1d2d26;
+  --gold: #d8b25a;
+  --border: #26352d;
+  --danger: #e07265;
+  --shadow: 0 6px 24px rgba(0, 0, 0, .35);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+body[dir="rtl"], html[dir="rtl"] body {
+  font-family: "Noto Nastaliq Urdu", "Inter", serif;
+  line-height: 2.1;
+}
+
+.top {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 12px 16px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.brand-mark {
+  display: grid; place-items: center; width: 34px; height: 34px;
+  border-radius: 50%; background: var(--accent); color: #fff;
+  font-family: "Amiri", serif; font-size: 20px; line-height: 1;
+}
+.controls { display: flex; align-items: center; gap: 8px; }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; background: var(--surface); }
+.seg-btn {
+  border: 0; background: transparent; color: var(--muted);
+  padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer; line-height: 1.4;
+}
+.seg-btn.active { background: var(--accent); color: #fff; }
+.icon-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 18px; cursor: pointer; line-height: 1;
+}
+
+main { max-width: 720px; margin: 0 auto; padding: 20px 16px 40px; }
+section { margin-bottom: 28px; }
+h2 { font-size: 20px; margin: 0 0 12px; }
+h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--gold); margin: 0 0 4px; }
+html[dir="rtl"] h3 { text-transform: none; letter-spacing: 0; font-size: 15px; }
+p { margin: 0 0 8px; }
+.muted { color: var(--muted); font-size: 14px; }
+.ref { color: var(--muted); font-size: 13px; }
+
+.arabic { font-family: "Amiri", "Traditional Arabic", serif; direction: rtl; text-align: center; line-height: 2.1; }
+.hero-ar { font-size: 26px; }
+.big { font-size: clamp(26px, 6vw, 34px); }
+.mid { font-size: 24px; }
+
+.hero {
+  text-align: center; padding: 22px 16px; border-radius: 20px;
+  background: linear-gradient(160deg, var(--accent-soft), var(--surface));
+  border: 1px solid var(--border);
+}
+.hero-tr { color: var(--muted); }
+
+.tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; scrollbar-width: thin; }
+.tab {
+  flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); border-radius: 999px; padding: 8px 14px;
+  font: inherit; font-size: 14px; cursor: pointer; line-height: 1.5;
+}
+.tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 20px; padding: 20px; box-shadow: var(--shadow);
+}
+.block { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); }
+.translit { font-style: italic; color: var(--muted); }
+html[dir="rtl"] .translit { font-style: normal; }
+
+.ghost {
+  border: 1px solid var(--border); background: transparent; color: var(--text);
+  padding: 9px 16px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; margin-top: 16px;
+}
+.ghost:hover { background: var(--accent-soft); }
+.ghost.danger { color: var(--danger); }
+
+.counter { text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px 16px; box-shadow: var(--shadow); }
+.ring-wrap { position: relative; width: 240px; height: 240px; margin: 12px auto; }
+.ring { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: var(--accent-soft); stroke-width: 8; }
+.ring-fg {
+  fill: none; stroke: var(--accent); stroke-width: 8; stroke-linecap: round;
+  stroke-dasharray: 326.73; stroke-dashoffset: 326.73; transition: stroke-dashoffset .25s ease;
+}
+.tap {
+  position: absolute; inset: 22px; border-radius: 50%;
+  border: 0; background: var(--accent); color: #fff; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  box-shadow: 0 8px 20px rgba(15, 107, 79, .35);
+  transition: transform .08s ease; -webkit-tap-highlight-color: transparent; user-select: none;
+}
+.tap:active { transform: scale(.96); }
+.count { font-size: 56px; font-weight: 600; line-height: 1.1; font-family: "Inter", sans-serif; }
+.of { font-size: 13px; opacity: .9; line-height: 1.4; }
+
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 8px 0; }
+.chip {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  padding: 6px 14px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; line-height: 1.5;
+}
+.chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.row { display: flex; justify-content: center; gap: 10px; }
+
+.stats { display: flex; justify-content: center; gap: 28px; margin-top: 18px; }
+.stats div { display: flex; flex-direction: column; align-items: center; }
+.stats strong { font-size: 24px; font-family: "Inter", sans-serif; }
+.stats span { font-size: 13px; color: var(--muted); }
+
+.virtue { text-align: center; padding: 20px 16px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface); }
+footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 16px 32px; max-width: 720px; margin: 0 auto; }
+
+@media (min-width: 640px) {
+  main { padding-top: 28px; }
+  .card { padding: 28px; }
+}
+
+</style>
 </head>
 <body>
   <header class="top">
@@ -95,6 +246,309 @@
     <p data-i18n="footer">May Allah accept your Darood. Please verify the text with a trusted scholar or book.</p>
   </footer>
 
-  <script src="script.js"></script>
+  <script>
+(function () {
+  "use strict";
+
+  /* ---------- Content ---------- */
+  var DAROOD = [
+    {
+      id: "ibrahimi",
+      name: { en: "Darood Ibrahimi", ur: "درود ابراہیمی" },
+      ar: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ ۝ اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",
+      tl: "Allahumma salli 'ala Muhammadin wa 'ala aali Muhammadin kama sallayta 'ala Ibrahima wa 'ala aali Ibrahima innaka Hamidun Majid. Allahumma barik 'ala Muhammadin wa 'ala aali Muhammadin kama barakta 'ala Ibrahima wa 'ala aali Ibrahima innaka Hamidun Majid.",
+      en: "O Allah, send blessings upon Muhammad and upon the family of Muhammad, as You sent blessings upon Ibrahim and upon the family of Ibrahim. Indeed, You are Praiseworthy and Glorious. O Allah, bestow Your favour upon Muhammad and upon the family of Muhammad, as You bestowed it upon Ibrahim and upon the family of Ibrahim. Indeed, You are Praiseworthy and Glorious.",
+      ur: "اے اللہ! محمد ﷺ پر اور آلِ محمد پر رحمت نازل فرما، جیسا کہ تو نے ابراہیم علیہ السلام اور آلِ ابراہیم پر رحمت نازل فرمائی۔ بے شک تو تعریف کیا گیا، بزرگی والا ہے۔ اے اللہ! محمد ﷺ پر اور آلِ محمد پر برکت نازل فرما، جیسا کہ تو نے ابراہیم علیہ السلام اور آلِ ابراہیم پر برکت نازل فرمائی۔ بے شک تو تعریف کیا گیا، بزرگی والا ہے۔"
+    },
+    {
+      id: "short",
+      name: { en: "Short Darood", ur: "مختصر درود" },
+      ar: "اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَسَلِّمْ",
+      tl: "Allahumma salli 'ala sayyidina Muhammadin wa 'ala aalihi wa sallim.",
+      en: "O Allah, send blessings and peace upon our master Muhammad and upon his family.",
+      ur: "اے اللہ! ہمارے آقا محمد ﷺ اور ان کی آل پر رحمت اور سلامتی نازل فرما۔"
+    },
+    {
+      id: "salawat",
+      name: { en: "Sallallahu Alayhi Wasallam", ur: "صلی اللہ علیہ وسلم" },
+      ar: "صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
+      tl: "Sallallahu 'alayhi wa sallam.",
+      en: "May Allah's blessings and peace be upon him.",
+      ur: "اللہ کی رحمتیں اور سلامتی ہو ان پر۔"
+    },
+    {
+      id: "ummi",
+      name: { en: "Darood on the Unlettered Prophet", ur: "درود نبی امی" },
+      ar: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ النَّبِيِّ الْأُمِّيِّ وَعَلَى آلِهِ وَسَلِّمْ تَسْلِيمًا",
+      tl: "Allahumma salli 'ala Muhammadin an-Nabiyyil Ummiyyi wa 'ala aalihi wa sallim taslima.",
+      en: "O Allah, send blessings upon Muhammad, the unlettered Prophet, and upon his family, and grant them abundant peace.",
+      ur: "اے اللہ! نبی امی محمد ﷺ اور ان کی آل پر رحمت نازل فرما اور خوب سلامتی بھیج۔"
+    },
+    {
+      id: "barakah",
+      name: { en: "Darood with Peace and Blessings", ur: "درود و سلام و برکت" },
+      ar: "اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ",
+      tl: "Allahumma salli wa sallim wa barik 'ala sayyidina Muhammadin wa 'ala aalihi wa sahbihi ajma'in.",
+      en: "O Allah, send blessings, peace and barakah upon our master Muhammad, and upon his family and all his companions.",
+      ur: "اے اللہ! ہمارے آقا محمد ﷺ پر، ان کی آل پر اور ان کے تمام صحابہ پر رحمت، سلامتی اور برکت نازل فرما۔"
+    }
+  ];
+
+  var I18N = {
+    en: {
+      title: "Darood Shareef",
+      verse: "Indeed, Allah and His angels send blessings upon the Prophet. O you who believe, send blessings upon him and greet him with peace.",
+      verseRef: "Surah Al-Ahzab 33:56",
+      readTitle: "Read",
+      translit: "Transliteration",
+      meaning: "Meaning (English)",
+      useCounter: "Count this with the tasbih",
+      counterTitle: "Tasbih counter",
+      target: "Target",
+      custom: "Custom",
+      undo: "Undo",
+      reset: "Reset",
+      rounds: "Rounds completed",
+      lifetime: "Total count",
+      virtueTitle: "Virtue of Darood",
+      virtue: "Whoever sends one blessing upon me, Allah will send ten blessings upon him.",
+      virtueRef: "Sahih Muslim",
+      footer: "May Allah accept your Darood. Please verify the text with a trusted scholar or book.",
+      countingFor: "Counting: ",
+      customPrompt: "Enter your target number",
+      resetConfirm: "Reset the current count to zero?"
+    },
+    ur: {
+      title: "درود شریف",
+      verse: "بے شک اللہ اور اس کے فرشتے نبی ﷺ پر درود بھیجتے ہیں۔ اے ایمان والو! تم بھی ان پر درود اور خوب سلام بھیجو۔",
+      verseRef: "سورۃ الاحزاب ۳۳:۵۶",
+      readTitle: "پڑھیے",
+      translit: "رومن تلفظ",
+      meaning: "ترجمہ (اردو)",
+      useCounter: "تسبیح پر گنتی کریں",
+      counterTitle: "تسبیح کاؤنٹر",
+      target: "ہدف",
+      custom: "اپنی مرضی",
+      undo: "واپس",
+      reset: "صفر کریں",
+      rounds: "مکمل دور",
+      lifetime: "کل گنتی",
+      virtueTitle: "درود کی فضیلت",
+      virtue: "جو شخص مجھ پر ایک مرتبہ درود بھیجتا ہے، اللہ تعالیٰ اس پر دس رحمتیں نازل فرماتا ہے۔",
+      virtueRef: "صحیح مسلم",
+      footer: "اللہ آپ کا درود قبول فرمائے۔ متن کو کسی معتبر عالم یا کتاب سے ضرور تصدیق کر لیں۔",
+      countingFor: "گنتی: ",
+      customPrompt: "اپنا ہدف درج کریں",
+      resetConfirm: "کیا موجودہ گنتی صفر کرنی ہے؟"
+    }
+  };
+
+  /* ---------- Storage helpers ---------- */
+  function load(key, fallback) {
+    try {
+      var v = localStorage.getItem(key);
+      return v === null ? fallback : JSON.parse(v);
+    } catch (e) { return fallback; }
+  }
+  function save(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* ignore */ }
+  }
+
+  /* ---------- State ---------- */
+  var state = {
+    lang: load("dr_lang", "en"),
+    theme: load("dr_theme", null),
+    current: load("dr_current", "ibrahimi"),
+    target: load("dr_target", 33),
+    count: load("dr_count", 0),
+    rounds: load("dr_rounds", 0),
+    lifetime: load("dr_lifetime", 0)
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var CIRC = 2 * Math.PI * 52;
+
+  /* ---------- Rendering ---------- */
+  function t(key) { return I18N[state.lang][key]; }
+  function currentItem() {
+    return DAROOD.filter(function (d) { return d.id === state.current; })[0] || DAROOD[0];
+  }
+  function num(n) {
+    return state.lang === "ur" ? Number(n).toLocaleString("ur-PK-u-nu-arab") : String(n);
+  }
+
+  function applyLang() {
+    var html = document.documentElement;
+    html.lang = state.lang;
+    html.dir = state.lang === "ur" ? "rtl" : "ltr";
+    document.title = state.lang === "ur" ? "درود شریف | Darood Shareef" : "Darood Shareef | درود شریف";
+
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      var k = nodes[i].getAttribute("data-i18n");
+      if (t(k)) nodes[i].textContent = t(k);
+    }
+    $("btn-en").classList.toggle("active", state.lang === "en");
+    $("btn-ur").classList.toggle("active", state.lang === "ur");
+    renderTabs();
+    renderCard();
+    renderCounter();
+  }
+
+  function renderTabs() {
+    var wrap = $("tabs");
+    wrap.innerHTML = "";
+    DAROOD.forEach(function (d) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "tab" + (d.id === state.current ? " active" : "");
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", d.id === state.current ? "true" : "false");
+      b.textContent = d.name[state.lang];
+      b.addEventListener("click", function () {
+        state.current = d.id;
+        save("dr_current", state.current);
+        renderTabs();
+        renderCard();
+        renderCounter();
+      });
+      wrap.appendChild(b);
+    });
+  }
+
+  function renderCard() {
+    var d = currentItem();
+    $("card-ar").textContent = d.ar;
+    $("card-tl").textContent = d.tl;
+    $("card-meaning").textContent = state.lang === "ur" ? d.ur : d.en;
+  }
+
+  function renderCounter() {
+    $("count").textContent = num(state.count);
+    $("target-label").textContent = num(state.target);
+    $("rounds").textContent = num(state.rounds);
+    $("lifetime").textContent = num(state.lifetime);
+    $("counting-for").textContent = t("countingFor") + currentItem().name[state.lang];
+
+    var pct = Math.min(state.count / state.target, 1);
+    var fg = $("ring-fg");
+    fg.style.strokeDasharray = CIRC;
+    fg.style.strokeDashoffset = CIRC * (1 - pct);
+
+    var chips = document.querySelectorAll(".chip");
+    var preset = [11, 33, 100, 313];
+    var isPreset = preset.indexOf(state.target) !== -1;
+    for (var i = 0; i < chips.length; i++) {
+      var v = chips[i].getAttribute("data-t");
+      var active = v === "custom" ? !isPreset : Number(v) === state.target;
+      chips[i].classList.toggle("active", active);
+    }
+  }
+
+  function persistCounter() {
+    save("dr_count", state.count);
+    save("dr_rounds", state.rounds);
+    save("dr_lifetime", state.lifetime);
+    save("dr_target", state.target);
+  }
+
+  /* ---------- Actions ---------- */
+  function buzz(ms) {
+    try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* ignore */ }
+  }
+
+  function tap() {
+    state.count += 1;
+    state.lifetime += 1;
+    if (state.count >= state.target) {
+      state.rounds += 1;
+      state.count = 0;
+      buzz([60, 40, 60]);
+    } else {
+      buzz(15);
+    }
+    persistCounter();
+    renderCounter();
+  }
+
+  function undo() {
+    if (state.count > 0) {
+      state.count -= 1;
+      state.lifetime = Math.max(0, state.lifetime - 1);
+      persistCounter();
+      renderCounter();
+    }
+  }
+
+  function reset() {
+    if (window.confirm(t("resetConfirm"))) {
+      state.count = 0;
+      persistCounter();
+      renderCounter();
+    }
+  }
+
+  function setTarget(v) {
+    var n;
+    if (v === "custom") {
+      var input = window.prompt(t("customPrompt"), String(state.target));
+      n = parseInt(input, 10);
+      if (!n || n < 1) return;
+    } else {
+      n = parseInt(v, 10);
+    }
+    state.target = Math.min(n, 100000);
+    if (state.count >= state.target) state.count = 0;
+    persistCounter();
+    renderCounter();
+  }
+
+  function setLang(l) {
+    state.lang = l;
+    save("dr_lang", l);
+    applyLang();
+  }
+
+  function applyTheme() {
+    var theme = state.theme;
+    if (!theme) {
+      theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme", theme);
+  }
+
+  function toggleTheme() {
+    var cur = document.documentElement.getAttribute("data-theme");
+    state.theme = cur === "dark" ? "light" : "dark";
+    save("dr_theme", state.theme);
+    applyTheme();
+  }
+
+  /* ---------- Wire up ---------- */
+  $("tap").addEventListener("click", tap);
+  $("undo").addEventListener("click", undo);
+  $("reset").addEventListener("click", reset);
+  $("btn-en").addEventListener("click", function () { setLang("en"); });
+  $("btn-ur").addEventListener("click", function () { setLang("ur"); });
+  $("theme-toggle").addEventListener("click", toggleTheme);
+  $("btn-use").addEventListener("click", function () {
+    document.querySelector(".counter").scrollIntoView({ behavior: "smooth" });
+  });
+  $("targets").addEventListener("click", function (e) {
+    var b = e.target.closest(".chip");
+    if (b) setTarget(b.getAttribute("data-t"));
+  });
+  document.addEventListener("keydown", function (e) {
+    if ((e.code === "Space" || e.code === "Enter") && document.activeElement === document.body) {
+      e.preventDefault();
+      tap();
+    }
+  });
+
+  applyTheme();
+  applyLang();
+})();
+
+</script>
 </body>
 </html>
