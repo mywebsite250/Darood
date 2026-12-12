@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Darood Shareef | درود شریف</title>
+  <meta name="description" content="Read Darood Shareef with Arabic, English and Urdu, and keep count with a simple tasbih counter.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark">ﷺ</span>
+      <span class="brand-name" data-i18n="title">Darood Shareef</span>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Language">
+        <button id="btn-en" class="seg-btn active" type="button">English</button>
+        <button id="btn-ur" class="seg-btn" type="button">اردو</button>
+      </div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme">◐</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="arabic hero-ar">إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ۚ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا</p>
+      <p class="hero-tr" data-i18n="verse">Indeed, Allah and His angels send blessings upon the Prophet. O you who believe, send blessings upon him and greet him with peace.</p>
+      <p class="ref" data-i18n="verseRef">Surah Al-Ahzab 33:56</p>
+    </section>
+
+    <section class="reader" aria-labelledby="reader-title">
+      <h2 id="reader-title" data-i18n="readTitle">Read</h2>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <article class="card" id="card" aria-live="polite">
+        <p class="arabic big" id="card-ar"></p>
+        <div class="block">
+          <h3 data-i18n="translit">Transliteration</h3>
+          <p id="card-tl" class="translit"></p>
+        </div>
+        <div class="block">
+          <h3 id="meaning-label" data-i18n="meaning">Meaning</h3>
+          <p id="card-meaning"></p>
+        </div>
+        <button id="btn-use" class="ghost" type="button" data-i18n="useCounter">Count this with the tasbih</button>
+      </article>
+    </section>
+
+    <section class="counter" aria-labelledby="counter-title">
+      <h2 id="counter-title" data-i18n="counterTitle">Tasbih counter</h2>
+      <p class="muted" id="counting-for"></p>
+
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+          <circle class="ring-fg" id="ring-fg" cx="60" cy="60" r="52"></circle>
+        </svg>
+        <button id="tap" class="tap" type="button" aria-label="Count">
+          <span id="count" class="count">0</span>
+          <span class="of"><span data-i18n="target">Target</span>: <span id="target-label">33</span></span>
+        </button>
+      </div>
+
+      <div class="chips" id="targets" role="group" aria-label="Target">
+        <button class="chip" data-t="11" type="button">11</button>
+        <button class="chip" data-t="33" type="button">33</button>
+        <button class="chip" data-t="100" type="button">100</button>
+        <button class="chip" data-t="313" type="button">313</button>
+        <button class="chip" data-t="custom" type="button" data-i18n="custom">Custom</button>
+      </div>
+
+      <div class="row">
+        <button id="undo" class="ghost" type="button" data-i18n="undo">Undo</button>
+        <button id="reset" class="ghost danger" type="button" data-i18n="reset">Reset</button>
+      </div>
+
+      <div class="stats">
+        <div><strong id="rounds">0</strong><span data-i18n="rounds">Rounds completed</span></div>
+        <div><strong id="lifetime">0</strong><span data-i18n="lifetime">Total count</span></div>
+      </div>
+    </section>
+
+    <section class="virtue">
+      <h2 data-i18n="virtueTitle">Virtue of Darood</h2>
+      <p class="arabic mid">مَنْ صَلَّى عَلَيَّ وَاحِدَةً صَلَّى اللَّهُ عَلَيْهِ عَشْرًا</p>
+      <p data-i18n="virtue">Whoever sends one blessing upon me, Allah will send ten blessings upon him.</p>
+      <p class="ref" data-i18n="virtueRef">Sahih Muslim</p>
+    </section>
+  </main>
+
+  <footer>
+    <p data-i18n="footer">May Allah accept your Darood. Please verify the text with a trusted scholar or book.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
